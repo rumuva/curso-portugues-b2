@@ -1,0 +1,145 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Curso de Portugués - Niveles A1 a B2 (Portugal) — Rubén Muñoz Valadés</title>
+  <meta name="description" content="Curso completo desde cero hasta B2. Variante europea (Portugal)."/>
+  <link rel="icon" href="assets/img/logo.svg">
+  <style>
+/* Tailwind-like minimal styles (no external deps) */
+:root{--bg:#0b1220;--card:#0f172a;--muted:#94a3b8;--accent:#06b6d4;--text:#e2e8f0;}
+*{box-sizing:border-box} body{margin:0;font-family:Inter, system-ui, Arial;background:var(--bg);color:var(--text)}
+.wrapper{max-width:1080px;margin:0 auto;padding:24px}
+.header{display:flex;align-items:center;gap:16px;margin-bottom:24px}
+.header img{height:40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid rgba(255,255,255,.06);padding:18px;border-radius:16px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.card h3{margin:0 0 8px 0}
+.button{display:inline-block;padding:10px 14px;border-radius:12px;background:var(--accent);color:#002b39;text-decoration:none;font-weight:700}
+.badge{display:inline-block;padding:4px 10px;border-radius:999px;background:#0b3b44;color:#7feaf6;font-size:12px;margin-left:8px}
+.footer{opacity:.7;margin-top:32px;font-size:14px}
+.list{margin:0;padding-left:18px}
+audio{width:100%;margin-top:10px}
+.notice{font-size:14px;color:var(--muted);margin:12px 0}
+hr{border:0;border-top:1px solid rgba(255,255,255,.08);margin:18px 0}
+.small{font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="header">
+      <img src="assets/img/logo.svg" alt="logo"/>
+      <div>
+        <h1 style="margin:0">Curso de Portugués — A1 a B2 (Portugal)</h1>
+        <div class="small">Autor: Rubén Muñoz Valadés • Última actualización: 2025-08-14</div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Selecciona nivel</h3>
+        <select id="nivelSelect">
+          <option value="A1">A1</option>
+          <option value="A2">A2</option>
+          <option value="B1">B1</option>
+          <option value="B2" selected>B2</option>
+        </select>
+        <p class="notice">Cada nivel incluye frases modelo, diálogos y reproductor de audio MP3.</p>
+        <a class="button" href="README.html">Guía rápida</a>
+      </div>
+      <div class="card">
+        <h3>Estructura del curso</h3>
+        <ul class="list small">
+          <li>Frases: 30 por nivel</li>
+          <li>Diálogos: 10 por nivel</li>
+          <li>Pistas MP3: 2–4 por nivel (10–15 min cada una)</li>
+        </ul>
+        <p class="small">Puedes publicar esto en GitHub Pages sin depender de servidores.</p>
+      </div>
+    </div>
+
+    <div id="content" style="margin-top:18px;"></div>
+
+    <div class="footer">
+      © 2025 Rubén Muñoz Valadés. Contenido educativo para aprendizaje de portugués (variante europea).
+    </div>
+  </div>
+  <script>
+async function loadNivel(nivel){
+  const res = await fetch(`data/${nivel}.json`);
+  const data = await res.json();
+  const container = document.getElementById('content');
+  container.innerHTML = '';
+
+  const h = (tag, attrs={}, children=[])=>{
+    const el = document.createElement(tag);
+    Object.entries(attrs).forEach(([k,v])=>{
+      if(k==='class') el.className = v; else el.setAttribute(k,v);
+    });
+    children.forEach(c=>{
+      if(typeof c==='string') el.appendChild(document.createTextNode(c));
+      else el.appendChild(c);
+    });
+    return el;
+  };
+
+  // Top info
+  container.appendChild(h('div', {class:'card'}, [
+    h('h2', {}, [`Nivel ${data.meta.nivel} — ${data.meta.titulo}`]),
+    h('p', {class:'small'}, [data.meta.descripcion])
+  ]));
+
+  // Audio playlist (if provided)
+  if(data.audios && data.audios.length){
+    const card = h('div', {class:'card'}, [h('h3',{},['Pistas de audio (MP3)'])]);
+    data.audios.forEach(a=>{
+      const block = h('div', {}, [
+        h('strong', {}, [a.titulo]),
+        h('div', {class:'small'}, [a.duracion || '']),
+        h('audio', {controls:true, src:a.src})
+      ]);
+      card.appendChild(block);
+      card.appendChild(h('hr'));
+    });
+    container.appendChild(card);
+  } else {
+    const card = h('div', {class:'card'}, [
+      h('h3',{},['Pistas de audio (MP3)']),
+      h('p',{class:'notice'},['Este nivel aún no incluye archivos MP3 locales. El reproductor mostrará las pistas cuando se agreguen en assets/audio.'])
+    ]);
+    container.appendChild(card);
+  }
+
+  // Frases
+  const frases = h('div',{class:'card'},[h('h3',{},[`Frases modelo (${data.frases.length})`])]);
+  const ul = h('ul',{class:'list'},[]);
+  data.frases.forEach(pair=>{
+    const li = h('li',{},[`${pair.es} `, h('span',{class:'badge'},[pair.pt])]);
+    ul.appendChild(li);
+  });
+  frases.appendChild(ul);
+  container.appendChild(frases);
+
+  // Diálogos
+  const dial = h('div',{class:'card'},[h('h3',{},[`Diálogos (${data.dialogos.length})`])]);
+  data.dialogos.forEach(d=>{
+    const box = h('div',{},[h('strong',{},[d.titulo])]);
+    d.turnos.forEach(t=>{
+      box.appendChild(h('div',{class:'small'},[`${t.speaker}: ${t.text}`]));
+    });
+    dial.appendChild(box);
+    dial.appendChild(h('hr'));
+  });
+  container.appendChild(dial);
+}
+
+window.addEventListener('DOMContentLoaded', ()=>{
+  const select = document.getElementById('nivelSelect');
+  select.addEventListener('change', e=> loadNivel(e.target.value));
+  loadNivel(select.value);
+});
+</script>
+</body>
+</html>

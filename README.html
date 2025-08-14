@@ -1,0 +1,54 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <title>README — Curso de Portugués A1→B2</title>
+  <style>
+/* Tailwind-like minimal styles (no external deps) */
+:root{--bg:#0b1220;--card:#0f172a;--muted:#94a3b8;--accent:#06b6d4;--text:#e2e8f0;}
+*{box-sizing:border-box} body{margin:0;font-family:Inter, system-ui, Arial;background:var(--bg);color:var(--text)}
+.wrapper{max-width:1080px;margin:0 auto;padding:24px}
+.header{display:flex;align-items:center;gap:16px;margin-bottom:24px}
+.header img{height:40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid rgba(255,255,255,.06);padding:18px;border-radius:16px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.card h3{margin:0 0 8px 0}
+.button{display:inline-block;padding:10px 14px;border-radius:12px;background:var(--accent);color:#002b39;text-decoration:none;font-weight:700}
+.badge{display:inline-block;padding:4px 10px;border-radius:999px;background:#0b3b44;color:#7feaf6;font-size:12px;margin-left:8px}
+.footer{opacity:.7;margin-top:32px;font-size:14px}
+.list{margin:0;padding-left:18px}
+audio{width:100%;margin-top:10px}
+.notice{font-size:14px;color:var(--muted);margin:12px 0}
+hr{border:0;border-top:1px solid rgba(255,255,255,.08);margin:18px 0}
+.small{font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="header">
+      <img src="assets/img/logo.svg" alt="logo"/>
+      <div><h1 style="margin:0">Guía rápida — Publicación y edición</h1>
+      <div class="small">Curso de Portugués A1→B2 (Portugal) — Rubén Muñoz Valadés</div></div>
+    </div>
+    <div class="card">
+      <h3>Cómo publicarlo en GitHub Pages</h3>
+      <ol class="small">
+        <li>Crea un repo en GitHub (por ejemplo, <code>curso-portugues-b2</code>).</li>
+        <li>Sube todos los archivos y carpetas de este paquete (mantén la estructura).</li>
+        <li>Ve a <strong>Settings → Pages</strong> y elige <em>Deploy from a branch</em>, rama <code>main</code>, carpeta <code>/root</code>.</li>
+        <li>Guarda. En un par de minutos tendrás el enlace público.</li>
+      </ol>
+      <p class="notice">Si prefieres /docs, mueve los archivos a una carpeta <code>docs/</code> y selecciona esa ruta en Pages.</p>
+    </div>
+    <div class="card">
+      <h3>Audios MP3</h3>
+      <p class="small">Este paquete lleva placeholders para MP3. Cuando añadas tus pistas a <code>assets/audio/</code> o uses URLs directas, aparecerán en el reproductor por nivel.</p>
+    </div>
+    <div class="card">
+      <h3>Estructura y edición</h3>
+      <pre class="small">assets/img • assets/audio • data/*.json • index.html • README.md</pre>
+    </div>
+  </div>
+</body>
+</html>
